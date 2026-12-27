@@ -1,0 +1,44 @@
+From: "PayPal Support" <service@paypa1.com>
+To: victim@example.org
+Subject: Urgent: Your account has been suspended
+Date: Tue, 15 Dec 2026 03:47:10 +0000
+Message-ID: <20261215034710.0002@paypa1.com>
+Reply-To: paypal-help@secure-mail.top
+Return-Path: <bounce@secure-mail.top>
+Authentication-Results: mx.example.org;
+ spf=softfail smtp.mailfrom=paypa1.com;
+ dkim=fail header.d=paypa1.com;
+ dmarc=fail (p=none) header.from=paypa1.com
+Received: from smtp.paypa1.com ([203.0.113.77]) by mx.example.org
+ with ESMTP id 9Kz3; Tue, 15 Dec 2026 03:47:09 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_paypal_boundary_"
+
+--=_paypal_boundary_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Dear customer,
+
+Your account has been suspended. We detected suspicious activity.
+You must verify your account within 24 hours. Otherwise the account will be closed.
+
+Confirm your password and payment information here:
+https://paypa1.com/account/verify
+
+--=_paypal_boundary_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Your account has been suspended.</p>
+<p><a href="https://paypa1.com/account/verify">https://www.paypal.com/signin</a></p>
+</body></html>
+
+--=_paypal_boundary_
+Content-Type: application/zip; name="invoice_2026.zip"
+Content-Disposition: attachment; filename="invoice_2026.zip"
+Content-Transfer-Encoding: base64
+
+UEsDBCBmYWtlIHppcCBwYXlsb2FkIGZvciBkZW1vIG9ubHk=
+--=_paypal_boundary_--

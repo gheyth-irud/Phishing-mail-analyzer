@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phishing Analysis Report — {{ r.subject or r.file }}</title>
+<style>
+  :root { --ink:#1c2330; --muted:#5b6676; --line:#dfe4ec; --bg:#f5f7fa; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; padding: 32px; background: var(--bg); }
+  .page { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 32px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 28px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .verdict { display: flex; align-items: center; gap: 16px; margin: 22px 0; padding: 16px 20px; border-radius: 8px; }
+  .verdict .score { font-size: 40px; font-weight: 700; line-height: 1; }
+  .verdict .label { font-size: 20px; font-weight: 700; }
+  .verdict .action { font-size: 13px; margin-top: 4px; }
+  .benign { background: #e8f7ee; border: 1px solid #b7e4c7; }
+  .suspicious { background: #fff6e0; border: 1px solid #f4d58d; }
+  .malicious { background: #fdecec; border: 1px solid #f2b8b5; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { width: 150px; color: var(--muted); font-weight: 600; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; word-break: break-all; }
+  .pts { white-space: nowrap; font-weight: 700; color: #b42318; }
+  .pts.zero { color: var(--muted); }
+  .empty { color: var(--muted); font-style: italic; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin: 2px 4px 2px 0; background: #eef1f6; }
+  .ok { color: #067647; font-weight: 600; }
+  .bad { color: #b42318; font-weight: 600; }
+  footer { margin-top: 28px; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Phishing Analysis Report</h1>
+  <div class="meta">File: {{ r.file or "-" }} &nbsp;|&nbsp; Analyzed: {{ r.analyzed_at }} UTC</div>
+
+  <div class="verdict {{ r.verdict.level }}">
+    <div class="score">{{ r.score }}</div>
+    <div>
+      <div class="label">{{ r.verdict.icon }} {{ r.verdict.label }}</div>
+      <div class="action">Recommended: {{ r.verdict.action }}</div>
+    </div>
+  </div>
+
+  <h2>Email</h2>
+  <table>
+    <tr><th>Subject</th><td>{{ r.subject or "(no subject)" }}</td></tr>
+    <tr><th>From</th><td class="mono">{{ r.from or "(unknown)" }}</td></tr>
+    <tr><th>Reply-To</th><td class="mono">{{ r.reply_to or "-" }}</td></tr>
+    <tr><th>Return-Path</th><td class="mono">{{ r.return_path or "-" }}</td></tr>
+    <tr><th>From domain</th><td class="mono">{{ r.sender.domain or "-" }}</td></tr>
+    <tr><th>Origin IPs</th><td class="mono">{{ r.received_ips | join(", ") if r.received_ips else "-" }}</td></tr>
+  </table>
+
+  <h2>Authentication</h2>
+  <table>
+    <tr><th>SPF</th><td class="{{ 'ok' if r.auth.spf == 'pass' else ('bad' if r.auth.spf in ('fail','softfail') else '') }}">{{ r.auth.spf }}</td></tr>
+    <tr><th>DKIM</th><td class="{{ 'ok' if r.auth.dkim == 'pass' else ('bad' if r.auth.dkim in ('fail','none') else '') }}">{{ r.auth.dkim }}</td></tr>
+    <tr><th>DMARC</th><td class="{{ 'ok' if r.auth.dmarc == 'pass' else ('bad' if r.auth.dmarc == 'fail' else '') }}">{{ r.auth.dmarc }}</td></tr>
+  </table>
+
+  <h2>Findings</h2>
+  {% if r.findings %}
+  <table>
+    <tr><th>Points</th><th>Area</th><th>Finding</th></tr>
+    {% for f in r.findings %}
+    <tr>
+      <td class="pts">+{{ f.points }}</td>
+      <td>{{ f.area }}</td>
+      <td><strong>{{ f.title }}</strong><br>{{ f.detail }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">No indicators found.</p>
+  {% endif %}
+
+  <h2>URLs ({{ r.urls | length }})</h2>
+  {% if r.urls %}
+  <table>
+    {% for url in r.urls %}
+    {% set vt = (r.enrichment or {}).get("urls", {}).get(url, {}).get("virustotal") %}
+    {% set us = (r.enrichment or {}).get("urls", {}).get(url, {}).get("urlscan") %}
+    <tr>
+      <td class="mono">{{ url }}</td>
+      <td style="width:220px">
+        {% if vt %}<span>VirusTotal: {{ vt.malicious }}/{{ vt.total }}</span><br>{% endif %}
+        {% if us %}<span>URLScan: {{ us.malicious }} malicious / {{ us.results }}</span>{% endif %}
+        {% if not vt and not us %}<span class="empty">no reputation data</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">No URLs found.</p>
+  {% endif %}
+
+  {% if r.html_links %}
+  <h2>Link text vs. target</h2>
+  <table>
+    <tr><th>Visible text</th><th>Actual target</th></tr>
+    {% for link in r.html_links %}
+    <tr><td>{{ link.text or "-" }}</td><td class="mono">{{ link.href }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>Attachments ({{ r.attachments | length }})</h2>
+  {% if r.attachments %}
+  <table>
+    <tr><th>File</th><th>SHA-256</th></tr>
+    {% for att in r.attachments %}
+    {% set vt = (r.enrichment or {}).get("attachments", {}).get(att.sha256, {}).get("virustotal") %}
+    <tr>
+      <td>{{ att.filename or "(no name)" }}<br><span class="meta">{{ att.content_type }}, {{ att.size }} bytes</span></td>
+      <td class="mono">{{ att.sha256 }}{% if vt %}<br>VirusTotal: {{ vt.malicious }}/{{ vt.total }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">No attachments.</p>
+  {% endif %}
+
+  <h2>Content</h2>
+  <p>
+    {% if r.content.urgency_hits %}
+      <strong>Urgency:</strong>
+      {% for k in r.content.urgency_hits %}<span class="pill">{{ k }}</span>{% endfor %}
+    {% endif %}
+  </p>
+  <p>
+    {% if r.content.credential_hits %}
+      <strong>Credential words:</strong>
+      {% for k in r.content.credential_hits %}<span class="pill">{{ k }}</span>{% endfor %}
+    {% endif %}
+  </p>
+  {% if not r.content.urgency_hits and not r.content.credential_hits %}
+  <p class="empty">No keywords found.</p>
+  {% endif %}
+
+  {% if r.enrichment and r.enrichment.domains %}
+  <h2>Domain reputation</h2>
+  <table>
+    <tr><th>Domain</th><th>Registration</th></tr>
+    {% for domain, data in r.enrichment.domains.items() %}
+    <tr>
+      <td class="mono">{{ domain }}</td>
+      <td>
+        {% if data.whois %}
+          registered {{ data.whois.age_days }} day(s) ago ({{ data.whois.created }})
+        {% else %}
+          <span class="empty">no WHOIS data</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <footer>
+    Phishing Email Analyzer — MITRE ATT&amp;CK: T1566.001 (Spearphishing Attachment), T1566.002 (Spearphishing Link).
+    Attachments were hashed only and never opened.
+  </footer>
+</div>
+</body>
+</html>

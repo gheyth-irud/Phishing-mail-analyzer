@@ -1,0 +1,49 @@
+From: "Sparkasse Service" <noreply@sparkasse-sicherheit-login.com>
+To: kunde@example.org
+Subject: =?utf-8?q?Ihr_Konto_wurde_gesperrt_=E2=80=93_sofort_best=C3=A4tigen?=
+Date: Mon, 14 Dec 2026 09:12:44 +0100
+Message-ID: <20261214091244.0001@sparkasse-sicherheit-login.com>
+Reply-To: support@mail-verify.xyz
+Return-Path: <bounce@mail-verify.xyz>
+Authentication-Results: mx.example.org;
+ spf=fail smtp.mailfrom=sparkasse-sicherheit-login.com;
+ dkim=none (no signature);
+ dmarc=fail (p=reject sp=reject) header.from=sparkasse-sicherheit-login.com
+Received: from mail.sparkasse-sicherheit-login.com ([203.0.113.45]) by mx.example.org
+ with ESMTP id 4Xy1; Mon, 14 Dec 2026 09:12:43 +0100
+Received: from workstation.local ([203.0.113.45]) by mail.sparkasse-sicherheit-login.com
+ with SMTP id 7Ab2; Mon, 14 Dec 2026 09:12:40 +0100
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_sparkasse_boundary_"
+
+--=_sparkasse_boundary_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Sehr geehrte Kundin, sehr geehrter Kunde,
+
+Ihr Konto wurde gesperrt. Bitte bestätigen Sie Ihre Zugangsdaten und Ihr Passwort sofort unter:
+https://sparkasse-sicherheit-login.com/verify
+
+Ihr Zugang läuft heute ab. Handeln Sie innerhalb von 24 Stunden.
+
+Mit freundlichen Grüßen
+Sparkasse Service
+
+--=_sparkasse_boundary_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Sehr geehrte Kundin, sehr geehrter Kunde,</p>
+<p>Ihr Konto wurde gesperrt. Bitte best&auml;tigen Sie Ihre Zugangsdaten sofort.</p>
+<p><a href="https://sparkasse-sicherheit-login.com/verify">https://www.sparkasse.de</a></p>
+</body></html>
+
+--=_sparkasse_boundary_
+Content-Type: text/html; name="securedata.html"
+Content-Disposition: attachment; filename="securedata.html"
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+PGh0bWw+PGJvZHk+PGgxPlNwYXJrYXNzZTwvaDE+PGZvcm0gbWV0aG9kPSJwb3N0IiBhY3Rpb249Imh0dHA6Ly8yMDMuMC4xMTMuNDUvbG9naW4iPjxpbnB1dCBuYW1lPSJ1c2VyIj48aW5wdXQgbmFtZT0icGFzcyIgdHlwZT0icGFzc3dvcmQiPjwvZm9ybT48L2JvZHk+PC9odG1sPg==
+--=_sparkasse_boundary_--

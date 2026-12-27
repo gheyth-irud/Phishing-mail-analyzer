@@ -1,0 +1,23 @@
+From: "Paketdienst Info" <info@paket-info.example>
+To: kunde@example.org
+Subject: Mitteilung zu Ihrer Sendung
+Date: Wed, 16 Dec 2026 11:05:22 +0100
+Message-ID: <20261216110522.0003@paket-info.example>
+Reply-To: noreply@tracking-service.example
+Return-Path: <info@paket-info.example>
+Authentication-Results: mx.example.org;
+ spf=softfail smtp.mailfrom=paket-info.example;
+ dkim=none (no signature)
+Received: from relay.paket-info.example ([203.0.113.201]) by mx.example.org
+ with ESMTP id 2Lp7; Wed, 16 Dec 2026 11:05:21 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Guten Tag,
+
+Ihre Sendung konnte nicht zugestellt werden. Diese Nachricht ist dringend.
+Weitere Angaben finden Sie hier: https://paket-info.example/tracking/8812
+
+Mit freundlichen Grüßen
+Paketdienst Info

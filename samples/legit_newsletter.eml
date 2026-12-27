@@ -1,0 +1,41 @@
+From: "Team Mailing" <newsletter@example.org>
+To: abonnent@example.org
+Subject: Monatsueberblick Dezember
+Date: Thu, 03 Dec 2026 08:00:00 +0100
+Message-ID: <20261203080000.0004@example.org>
+Reply-To: newsletter@example.org
+Return-Path: <newsletter@example.org>
+Authentication-Results: mx.example.org;
+ spf=pass smtp.mailfrom=example.org;
+ dkim=pass header.d=example.org;
+ dmarc=pass (p=none sp=none) header.from=example.org
+Received: from mail.example.org ([198.51.100.10]) by mx.example.org
+ with ESMTPS id 5Rq9; Thu, 03 Dec 2026 08:00:02 +0100
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_legit_boundary_"
+
+--=_legit_boundary_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hallo,
+
+hier ist unser Monatsueberblick. Wir haben zwei neue Artikel veroeffentlicht.
+Mehr dazu auf unserer Webseite: https://example.org/blog
+
+Viele Gruesse
+Team Mailing
+
+Newsletter abbestellen: https://example.org/unsubscribe
+
+--=_legit_boundary_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body>
+<p>Hallo,</p>
+<p>hier ist unser Monatsueberblick. Wir haben zwei neue Artikel ver&ouml;ffentlicht.</p>
+<p><a href="https://example.org/blog">example.org/blog</a></p>
+</body></html>
+
+--=_legit_boundary_--

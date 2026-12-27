@@ -1,0 +1,15 @@
+# Copy this file to config.yaml and fill in your API keys.
+# NEVER commit config.yaml — it is listed in .gitignore.
+# Alternatively, set environment variables: VT_API_KEY, ABUSEIPDB_API_KEY, URLSCAN_API_KEY
+
+virustotal_api_key: ""      # https://www.virustotal.com/gui/my-apikey (free tier: 4 requests/min)
+abuseipdb_api_key: ""       # https://www.abuseipdb.com/account/api (free tier: 1000 checks/day)
+urlscan_api_key: ""         # https://urlscan.io/user/profile/ (free tier)
+
+# Lookups without an API key are skipped automatically.
+cache_ttl_hours: 24         # results are cached in .cache/enrichment_cache.json
+timeout_seconds: 10
+enrich_domains_whois: true  # WHOIS needs no API key
+max_urls: 10
+max_ips: 5
+max_domains: 6

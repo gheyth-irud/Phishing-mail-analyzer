@@ -1,0 +1,20 @@
+# secrets
+.env
+config.yaml
+
+# cache and generated reports
+.cache/
+reports/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
